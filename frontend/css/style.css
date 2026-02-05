@@ -1,0 +1,138 @@
+/* Styles personnalisés pour Agri Maroc */
+
+.agriMarocApp {
+    height: 100%;
+    width: 100%;
+}
+
+/* KPI Tiles */
+.kpiTile {
+    margin: 0.5rem;
+}
+
+.kpiValue {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0a6ed1;
+}
+
+.kpiLabel {
+    font-size: 0.875rem;
+    color: #6a6d70;
+    margin-top: 0.25rem;
+}
+
+.kpiGrowth {
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.growthPositive {
+    color: #2b7c2b;
+}
+
+.growthNegative {
+    color: #bb0000;
+}
+
+/* Charts */
+.chartContainer {
+    padding: 1rem;
+    min-height: 350px;
+    position: relative;
+}
+
+canvas {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+.chartTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Tables */
+.dataTable {
+    margin-top: 1rem;
+}
+
+/* Cards */
+.contentCard {
+    margin: 1rem;
+    box-shadow: 0 0 0.5rem rgba(0,0,0,0.1);
+}
+
+/* Filters */
+.filterBar {
+    padding: 1rem;
+    background-color: #f7f7f7;
+}
+
+/* Loading */
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+/* RFM Segments */
+.segmentChampions {
+    color: #2b7c2b;
+    font-weight: bold;
+}
+
+.segmentFideles {
+    color: #0a6ed1;
+    font-weight: bold;
+}
+
+.segmentPotentiels {
+    color: #e9730c;
+    font-weight: bold;
+}
+
+.segmentRisque {
+    color: #e78c07;
+    font-weight: bold;
+}
+
+.segmentPerdus {
+    color: #bb0000;
+    font-weight: bold;
+}
+
+/* Map */
+.mapContainer {
+    height: 500px;
+    width: 100%;
+}
+
+/* AI Predictions */
+.predictionCard {
+    margin: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 0.5rem;
+}
+
+.anomalyAlert {
+    background-color: #fef7f1;
+    border-left: 4px solid #e78c07;
+    padding: 1rem;
+    margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .kpiValue {
+        font-size: 1.5rem;
+    }
+    
+    .chartContainer {
+        height: 300px;
+    }
+}

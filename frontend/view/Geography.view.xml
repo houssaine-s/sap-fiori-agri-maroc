@@ -1,0 +1,101 @@
+<mvc:View
+    controllerName="agrimaroc.controller.Geography"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="geographyPage"
+        title="Analyse Géographique"
+        showNavButton="false">
+        
+        <content>
+            <VBox class="sapUiSmallMargin">
+                
+                <!-- Carte interactive -->
+                <Panel
+                    headerText="Carte des Ventes par Région"
+                    class="contentCard">
+                    <core:HTML
+                        content="&lt;div id='map' style='height: 500px; width: 100%;'&gt;&lt;/div&gt;" />
+                </Panel>
+                
+                <!-- Statistiques par région -->
+                <Panel
+                    headerText="Ventes par Région"
+                    class="contentCard sapUiSmallMarginTop">
+                    
+                    <Table
+                        items="{geography>/regions}"
+                        class="dataTable">
+                        <columns>
+                            <Column><Text text="Région" /></Column>
+                            <Column><Text text="Code" /></Column>
+                            <Column hAlign="End"><Text text="CA Total (DH)" /></Column>
+                            <Column hAlign="End"><Text text="Nb Ventes" /></Column>
+                            <Column hAlign="End"><Text text="Population" /></Column>
+                            <Column hAlign="End"><Text text="CA/Habitant" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <ObjectIdentifier title="{geography>nom}" />
+                                    <Text text="{geography>code}" />
+                                    <ObjectNumber
+                                        number="{geography>ca_total}"
+                                        unit="DH"
+                                        state="Success"
+                                        emphasized="true" />
+                                    <Text text="{geography>nb_ventes}" />
+                                    <Text text="{geography>population}" />
+                                    <ObjectNumber
+                                        number="{geography>ca_per_habitant}"
+                                        unit="DH"
+                                        state="Information" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+                
+                <!-- Graphique par région -->
+                <Panel
+                    headerText="Répartition du CA par Région"
+                    class="contentCard sapUiSmallMarginTop">
+                    <core:HTML
+                        content="&lt;canvas id='regionSalesChart' style='height: 400px;'&gt;&lt;/canvas&gt;" />
+                </Panel>
+                
+            </VBox>
+        </content>
+        
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Dashboard"
+                    icon="sap-icon://home"
+                    press=".onNavToDashboard" />
+                <Button
+                    text="Products"
+                    icon="sap-icon://product"
+                    press=".onNavToProducts" />
+                <Button
+                    text="Clients"
+                    icon="sap-icon://customer"
+                    press=".onNavToClients" />
+                <Button
+                    text="Geography"
+                    icon="sap-icon://map"
+                    type="Emphasized"
+                    press=".onNavToGeography" />
+                <Button
+                    text="AI"
+                    icon="sap-icon://ai"
+                    press=".onNavToAI" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </footer>
+        
+    </Page>
+</mvc:View>

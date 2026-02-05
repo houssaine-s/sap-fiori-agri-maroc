@@ -1,0 +1,212 @@
+<mvc:View
+    controllerName="agrimaroc.controller.AI"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="aiPage"
+        title="Intelligence Artificielle et Prédictions"
+        showNavButton="false">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- 🔮 Prévisions des ventes -->
+                <Panel
+                    headerText="🔮 Prévisions des Ventes"
+                    class="contentCard">
+
+                    <Toolbar>
+                        <Label text="Période de prévision:" />
+                        <Select
+                            id="forecastMonths"
+                            selectedKey="3"
+                            change="onForecastMonthsChange">
+                            <core:Item key="3" text="3 mois" />
+                            <core:Item key="6" text="6 mois" />
+                            <core:Item key="12" text="12 mois" />
+                        </Select>
+                        <ToolbarSpacer />
+                        <Button
+                            text="Actualiser"
+                            icon="sap-icon://refresh"
+                            press="onRefreshForecast" />
+                    </Toolbar>
+
+                    <HBox class="sapUiSmallMarginTop">
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Modèle utilisé" />
+                            <ObjectStatus
+                                text="{ai>/forecast/model}"
+                                state="Information" />
+                        </VBox>
+                        <VBox>
+                            <Label text="Précision du modèle" />
+                            <ObjectStatus
+                                text="{ai>/forecast/accuracy_score}%"
+                                state="Success"
+                                icon="sap-icon://accept" />
+                        </VBox>
+                    </HBox>
+
+                    <core:HTML
+                    content="&lt;div style='position:relative; height:240px;'&gt;
+                            &lt;canvas id='forecastCanvas' style='width:100%; height:100%;'&gt;&lt;/canvas&gt;
+                            &lt;/div&gt;" />
+
+                </Panel>
+
+                <!-- ⚠️ Détection d'anomalies -->
+                <Panel
+                    headerText="⚠️ Détection d'Anomalies de Ventes"
+                    class="contentCard sapUiSmallMarginTop">
+
+                    <MessageStrip
+                        text="Total: {ai>/anomalies/total_ventes} ventes | Anomalies détectées: {ai>/anomalies/anomalies_detectees} ({ai>/anomalies/pourcentage}%)"
+                        type="Warning"
+                        showIcon="true" />
+
+                    <Table
+                        items="{ai>/anomalies/anomalies}"
+                        class="sapUiSmallMarginTop">
+                        <columns>
+                            <Column><Text text="ID" /></Column>
+                            <Column><Text text="Date" /></Column>
+                            <Column hAlign="End"><Text text="Montant (DH)" /></Column>
+                            <Column hAlign="End"><Text text="Quantité" /></Column>
+                            <Column><Text text="Raison" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{ai>id}" />
+                                    <Text text="{ai>date}" />
+                                    <ObjectNumber
+                                        number="{ai>montant_total}"
+                                        unit="DH"
+                                        state="Warning" />
+                                    <Text text="{ai>quantite}" />
+                                    <Text text="{ai>reason}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <!-- 📊 Segmentation des produits -->
+                <Panel
+                    headerText="📊 Segmentation des Produits"
+                    class="contentCard sapUiSmallMarginTop">
+
+                    <FlexBox
+                        alignItems="Center"
+                        justifyContent="SpaceAround"
+                        wrap="Wrap">
+
+                        <GenericTile
+                            header="Top Performance"
+                            subheader="Produits stars">
+                            <TileContent>
+                                <NumericContent
+                                    value="{ai>/segments/topPerformance}"
+                                    valueColor="Good" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Bonne Performance"
+                            subheader="Produits solides">
+                            <TileContent>
+                                <NumericContent
+                                    value="{ai>/segments/bonnePerformance}"
+                                    valueColor="Good" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Performance Moyenne"
+                            subheader="À améliorer">
+                            <TileContent>
+                                <NumericContent
+                                    value="{ai>/segments/moyenne}"
+                                    valueColor="Neutral" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Faible Performance"
+                            subheader="Action requise">
+                            <TileContent>
+                                <NumericContent
+                                    value="{ai>/segments/faible}"
+                                    valueColor="Error" />
+                            </TileContent>
+                        </GenericTile>
+
+                    </FlexBox>
+                </Panel>
+
+                <!-- 📅 Analyse de saisonnalité -->
+                <Panel
+                    headerText="📅 Analyse de Saisonnalité"
+                    class="contentCard sapUiSmallMarginTop">
+
+                    <VBox>
+                        <HBox class="sapUiSmallMargin">
+                            <VBox class="sapUiSmallMarginEnd">
+                                <Label text="Meilleur mois:" />
+                                <ObjectStatus
+                                    text="{ai>/seasonality/best_month}"
+                                    state="Success"
+                                    icon="sap-icon://arrow-top" />
+                            </VBox>
+                            <VBox>
+                                <Label text="Pire mois:" />
+                                <ObjectStatus
+                                    text="{ai>/seasonality/worst_month}"
+                                    state="Error"
+                                    icon="sap-icon://arrow-bottom" />
+                            </VBox>
+                        </HBox>
+
+                        <core:HTML
+                            content="&lt;div style='position:relative; height:240px;'&gt;
+                                    &lt;canvas id='seasonalityCanvas' style='width:100%; height:100%;'&gt;&lt;/canvas&gt;
+                                    &lt;/div&gt;" />
+
+                    </VBox>
+                </Panel>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Dashboard"
+                    icon="sap-icon://home"
+                    press=".onNavToDashboard" />
+                <Button
+                    text="Products"
+                    icon="sap-icon://product"
+                    press=".onNavToProducts" />
+                <Button
+                    text="Clients"
+                    icon="sap-icon://customer"
+                    press=".onNavToClients" />
+                <Button
+                    text="Geography"
+                    icon="sap-icon://map"
+                    press=".onNavToGeography" />
+                <Button
+                    text="AI"
+                    icon="sap-icon://ai"
+                    type="Emphasized"
+                    press=".onNavToAI" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

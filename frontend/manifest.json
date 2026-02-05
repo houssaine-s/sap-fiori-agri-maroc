@@ -1,0 +1,112 @@
+{
+  "_version": "1.12.0",
+  "sap.app": {
+    "id": "agrimaroc",
+    "type": "application",
+    "title": "Agri Maroc Dashboard",
+    "description": "Système d'aide à la décision agricole",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "agrimaroc.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.60.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "agrimaroc.i18n.i18n"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "agrimaroc.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "dashboard",
+          "target": "dashboard"
+        },
+        {
+          "pattern": "products",
+          "name": "products",
+          "target": "products"
+        },
+        {
+          "pattern": "clients",
+          "name": "clients",
+          "target": "clients"
+        },
+        {
+          "pattern": "geography",
+          "name": "geography",
+          "target": "geography"
+        },
+        {
+          "pattern": "ai",
+          "name": "ai",
+          "target": "ai"
+        },
+        {
+          "pattern": "login",
+          "name": "login",
+          "target": "login"
+        }
+      ],
+      "targets": {
+        "dashboard": {
+          "viewName": "Dashboard",
+          "viewLevel": 1
+        },
+        "products": {
+          "viewName": "Products",
+          "viewLevel": 1
+        },
+        "clients": {
+          "viewName": "Clients",
+          "viewLevel": 1
+        },
+        "geography": {
+          "viewName": "Geography",
+          "viewLevel": 1
+        },
+        "ai": {
+          "viewName": "AI",
+          "viewLevel": 1
+        },
+        "login": {
+          "viewName": "Login",
+          "viewLevel": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+<mvc:View
+    controllerName="agrimaroc.controller.Products"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="productsPage"
+        title="Gestion des Produits"
+        showNavButton="false">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- Search + filters -->
+                <Bar class="filterBar">
+                    <contentLeft>
+                        <SearchField
+                            id="searchField"
+                            width="300px"
+                            placeholder="Rechercher un produit..."
+                            search="onSearch" />
+                    </contentLeft>
+                    <contentMiddle>
+                        <Select
+                            id="categoryFilter"
+                            width="200px"
+                            change="onCategoryChange">
+                            <items>
+                                <core:Item key="" text="Toutes catégories" />
+                            </items>
+                        </Select>
+                    </contentMiddle>
+                    <contentRight>
+                        <Button
+                            icon="sap-icon://refresh"
+                            press="onRefresh" />
+                    </contentRight>
+                </Bar>
+
+                <!-- Stats -->
+                <FlexBox wrap="Wrap" class="sapUiSmallMargin">
+                    <GenericTile
+                        header="Total Produits"
+                        class="kpiTile">
+                        <TileContent>
+                            <NumericContent
+                                value="{products>/stats/total}"
+                                valueColor="Neutral" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="Catégories"
+                        class="kpiTile">
+                        <TileContent>
+                            <NumericContent
+                                value="{products>/stats/categories}"
+                                valueColor="Neutral" />
+                        </TileContent>
+                    </GenericTile>
+                </FlexBox>
+
+                <!-- Products table -->
+                <Panel
+                    headerText="Liste des Produits"
+                    class="contentCard">
+                    <Table
+                        id="productsTable"
+                        items="{products>/items}"
+                        mode="SingleSelectMaster"
+                        selectionChange="onProductSelect">
+                        <columns>
+                            <Column width="3rem">
+                                <Text text="ID" />
+                            </Column>
+                            <Column>
+                                <Text text="Nom" />
+                            </Column>
+                            <Column>
+                                <Text text="Catégorie" />
+                            </Column>
+                            <Column hAlign="End">
+                                <Text text="Prix Moyen" />
+                            </Column>
+                            <Column>
+                                <Text text="Unité" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem type="Active">
+                                <cells>
+                                    <Text text="{products>id}" />
+                                    <ObjectIdentifier
+                                        title="{products>nom}"
+                                        text="{products>description}" />
+                                    <ObjectStatus
+                                        text="{products>categorie}"
+                                        state="Information" />
+                                    <ObjectNumber
+                                        number="{products>prix_moyen}"
+                                        unit="DH"
+                                        state="Success" />
+                                    <Text text="{products>unite}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <!-- Pagination -->
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <Button
+                                text="Précédent"
+                                icon="sap-icon://navigation-left-arrow"
+                                enabled="{= ${products>/pagination/page} > 1 }"
+                                press="onPreviousPage" />
+                            <Text text="Page {products>/pagination/page} / {products>/pagination/pages}" />
+                            <Button
+                                text="Suivant"
+                                icon="sap-icon://navigation-right-arrow"
+                                iconFirst="false"
+                                enabled="{= ${products>/pagination/page} &lt; ${products>/pagination/pages} }"
+                                press="onNextPage" />
+                        </Toolbar>
+                </Panel>
+
+                <!-- Sold together -->
+                <Panel
+                    headerText="Produits Fréquemment Achetés Ensemble"
+                    class="contentCard sapUiSmallMargin">
+                    <Table
+                        id="associatedProductsTable"
+                        items="{products>/soldTogether}">
+                        <columns>
+                            <Column><Text text="Produit 1" /></Column>
+                            <Column><Text text="Produit 2" /></Column>
+                            <Column hAlign="End"><Text text="Fréquence" /></Column>
+                            <Column hAlign="End"><Text text="Support" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{products>produit1}" />
+                                    <Text text="{products>produit2}" />
+                                    <Text text="{products>count}" />
+                                    <ObjectNumber
+                                        number="{products>support}"
+                                        unit="%"
+                                        state="Information" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Dashboard"
+                    icon="sap-icon://home"
+                    press=".onNavToDashboard" />
+                <Button
+                    text="Products"
+                    icon="sap-icon://product"
+                    type="Emphasized"
+                    press=".onNavToProducts" />
+                <Button
+                    text="Clients"
+                    icon="sap-icon://customer"
+                    press=".onNavToClients" />
+                <Button
+                    text="Geography"
+                    icon="sap-icon://map"
+                    press=".onNavToGeography" />
+                <Button
+                    text="AI"
+                    icon="sap-icon://ai"
+                    press=".onNavToAI" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

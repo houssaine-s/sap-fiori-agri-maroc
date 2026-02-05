@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Maroc - Dashboard</title>
+    
+    <!-- Chart.js - MUST be loaded first -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- SAP UI5 Bootstrap -->
+    <script
+        id="sap-ui-bootstrap"
+        src="https://sdk.openui5.org/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m,sap.ui.core,sap.ui.layout"
+        data-sap-ui-resourceroots='{
+            "agrimaroc": "./"
+        }'
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-bindingSyntax="complex"
+        data-sap-ui-frameOptions="trusted"
+        data-sap-ui-preload="">
+    </script>
+    
+    <style>
+        .kpiTile {
+            width: 200px;
+            margin: 0.5rem;
+        }
+        .contentCard {
+            margin: 0.5rem;
+        }
+        .sapUiSmallMargin {
+            margin: 1rem;
+        }
+        .sapUiTinyMargin {
+            margin: 0.5rem;
+        }
+        #content {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+
+    <script>
+        console.log("Chart.js loaded:", typeof Chart !== 'undefined');
+        
+        sap.ui.getCore().attachInit(function() {
+            console.log("=== SAP UI5 Initialization Started ===");
+            
+            sap.ui.require([
+                "sap/m/Shell",
+                "sap/ui/core/ComponentContainer"
+            ], function (Shell, ComponentContainer) {
+                try {
+                    new Shell({
+                        appWidthLimited: false,
+                        app: new ComponentContainer({
+                            height: "100%",
+                            name: "agrimaroc",
+                            async: true
+                        })
+                    }).placeAt("content");
+                    
+                    console.log("✅ Application successfully initialized");
+                } catch (error) {
+                    console.error("❌ Error creating application:", error);
+                }
+            }, function(error) {
+                console.error("❌ Error loading modules:", error);
+            });
+        });
+    </script>
+</head>
+<body class="sapUiBody" id="content">
+</body>
+</html>

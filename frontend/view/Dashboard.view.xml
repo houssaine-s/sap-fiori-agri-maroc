@@ -1,0 +1,180 @@
+<mvc:View
+    controllerName="agrimaroc.controller.Dashboard"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page
+        id="dashboardPage"
+        title="Dashboard Agri Maroc"
+        showNavButton="false">
+
+        <content>
+            <ScrollContainer
+                height="100%"
+                width="100%"
+                vertical="true">
+
+                <!-- KPI Section -->
+                <HBox wrap="Wrap" class="sapUiSmallMargin">
+                    <GenericTile
+                        class="kpiTile"
+                        header="CA Total"
+                        subheader="Chiffre d'Affaires">
+                        <TileContent>
+                            <NumericContent
+                                value="{dashboard>/kpis/ca_total}"
+                                scale="DH"
+                                valueColor="Good"
+                                icon="sap-icon://money-bills" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        class="kpiTile"
+                        header="Ventes"
+                        subheader="Nombre total">
+                        <TileContent>
+                            <NumericContent
+                                value="{dashboard>/kpis/nb_ventes}"
+                                icon="sap-icon://cart"
+                                valueColor="Neutral" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        class="kpiTile"
+                        header="Clients"
+                        subheader="Actifs">
+                        <TileContent>
+                            <NumericContent
+                                value="{dashboard>/kpis/nb_clients}"
+                                icon="sap-icon://customer"
+                                valueColor="Neutral" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        class="kpiTile"
+                        header="Panier Moyen"
+                        subheader="Par vente">
+                        <TileContent>
+                            <NumericContent
+                                value="{dashboard>/kpis/panier_moyen}"
+                                scale="DH"
+                                icon="sap-icon://business-objects-experience"
+                                valueColor="Good" />
+                        </TileContent>
+                    </GenericTile>
+                </HBox>
+
+                <!-- Charts Section in a responsive Grid -->
+                <l:Grid
+                    defaultSpan="XL6 L6 M12 S12"
+                    class="sapUiSmallMargin">
+
+                    <l:content>
+                        <Panel
+                            headerText="Top 10 Produits"
+                            class="contentCard sapUiTinyMargin">
+                            <content>
+                                <core:HTML
+                                    content="&lt;div style='padding:1rem;height:350px'&gt;&lt;canvas id='topProductsCanvas'&gt;&lt;/canvas&gt;&lt;/div&gt;" />
+                            </content>
+                        </Panel>
+
+                        <Panel
+                            headerText="Ventes par Région"
+                            class="contentCard sapUiTinyMargin">
+                            <content>
+                                <core:HTML
+                                    content="&lt;div style='padding:1rem;height:350px'&gt;&lt;canvas id='regionCanvas'&gt;&lt;/canvas&gt;&lt;/div&gt;" />
+                            </content>
+                        </Panel>
+
+                        <Panel
+                            headerText="Évolution Mensuelle"
+                            class="contentCard sapUiTinyMargin">
+                            <content>
+                                <core:HTML
+                                    content="&lt;div style='padding:1rem;height:350px'&gt;&lt;canvas id='evolutionCanvas'&gt;&lt;/canvas&gt;&lt;/div&gt;" />
+                            </content>
+                        </Panel>
+
+                        <Panel
+                            headerText="Ventes par Catégorie"
+                            class="contentCard sapUiTinyMargin">
+                            <content>
+                                <core:HTML
+                                    content="&lt;div style='padding:1rem;height:350px'&gt;&lt;canvas id='categoryCanvas'&gt;&lt;/canvas&gt;&lt;/div&gt;" />
+                            </content>
+                        </Panel>
+                    </l:content>
+                </l:Grid>
+
+                <!-- Top Clients Table -->
+                <Panel
+                    headerText="Top 10 Clients"
+                    class="contentCard sapUiSmallMargin">
+                    <content>
+                        <Table
+                            id="topClientsTable"
+                            items="{dashboard>/topClients}">
+                            <columns>
+                                <Column><Text text="Nom" /></Column>
+                                <Column><Text text="Type" /></Column>
+                                <Column><Text text="Ville" /></Column>
+                                <Column hAlign="End"><Text text="CA Total (DH)" /></Column>
+                                <Column hAlign="End"><Text text="Nb Achats" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{dashboard>nom}" />
+                                        <Text text="{dashboard>type}" />
+                                        <Text text="{dashboard>ville}" />
+                                        <ObjectNumber
+                                            number="{dashboard>ca_total}"
+                                            unit="DH"
+                                            state="Success" />
+                                        <Text text="{dashboard>nb_achats}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Panel>
+            </ScrollContainer>
+        </content>
+
+        <!-- Bottom navbar -->
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Dashboard"
+                    icon="sap-icon://home"
+                    type="Emphasized"
+                    press=".onNavToDashboard" />
+                <Button
+                    text="Products"
+                    icon="sap-icon://product"
+                    press=".onNavToProducts" />
+                <Button
+                    text="Clients"
+                    icon="sap-icon://customer"
+                    press=".onNavToClients" />
+                <Button
+                    text="Geography"
+                    icon="sap-icon://map"
+                    press=".onNavToGeography" />
+                <Button
+                    text="AI"
+                    icon="sap-icon://ai"
+                    press=".onNavToAI" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

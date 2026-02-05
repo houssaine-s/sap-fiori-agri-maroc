@@ -1,0 +1,229 @@
+<mvc:View
+    controllerName="agrimaroc.controller.Clients"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="clientsPage"
+        title="Gestion des Clients"
+        showNavButton="false">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- Search + filters -->
+                <Bar class="filterBar">
+                    <contentLeft>
+                        <SearchField
+                            width="300px"
+                            placeholder="Rechercher un client..."
+                            search="onSearch" />
+                    </contentLeft>
+                    <contentMiddle>
+                        <Select
+                            id="typeFilter"
+                            width="200px"
+                            change="onTypeChange">
+                            <items>
+                                <core:Item key="" text="Tous types" />
+                            </items>
+                        </Select>
+                    </contentMiddle>
+                    <contentRight>
+                        <Button
+                            text="Analyse RFM"
+                            icon="sap-icon://process"
+                            press="onShowRFM" />
+                        <Button
+                            icon="sap-icon://refresh"
+                            press="onRefresh" />
+                    </contentRight>
+                </Bar>
+
+                <!-- RFM section -->
+                <Panel
+                    id="rfmPanel"
+                    headerText="Segmentation RFM (Récence, Fréquence, Montant)"
+                    class="contentCard"
+                    visible="{clients>/showRFM}">
+
+                    <FlexBox wrap="Wrap" class="sapUiSmallMargin">
+                        <GenericTile
+                            header="Champions"
+                            subheader="Meilleurs clients">
+                            <TileContent>
+                                <NumericContent
+                                    value="{clients>/rfmStats/Champions}"
+                                    valueColor="Good" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Fidèles"
+                            subheader="Réguliers">
+                            <TileContent>
+                                <NumericContent
+                                    value="{clients>/rfmStats/Fidèles}"
+                                    valueColor="Good" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Potentiels"
+                            subheader="À développer">
+                            <TileContent>
+                                <NumericContent
+                                    value="{clients>/rfmStats/Potentiels}"
+                                    valueColor="Neutral" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="À risque"
+                            subheader="Attention">
+                            <TileContent>
+                                <NumericContent
+                                    value="{clients>/rfmStats/À risque}"
+                                    valueColor="Critical" />
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Perdus"
+                            subheader="Inactifs">
+                            <TileContent>
+                                <NumericContent
+                                    value="{clients>/rfmStats/Perdus}"
+                                    valueColor="Error" />
+                            </TileContent>
+                        </GenericTile>
+                    </FlexBox>
+
+                    <Table
+                        items="{clients>/rfmData}"
+                        class="sapUiSmallMarginTop">
+                        <columns>
+                            <Column><Text text="Client" /></Column>
+                            <Column><Text text="Type" /></Column>
+                            <Column hAlign="End"><Text text="Récence (jours)" /></Column>
+                            <Column hAlign="End"><Text text="Fréquence" /></Column>
+                            <Column hAlign="End"><Text text="Montant (DH)" /></Column>
+                            <Column><Text text="Segment" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{clients>client_nom}" />
+                                    <Text text="{clients>client_type}" />
+                                    <Text text="{clients>recency}" />
+                                    <Text text="{clients>frequency}" />
+                                    <ObjectNumber
+                                        number="{clients>monetary}"
+                                        unit="DH" />
+                                    <ObjectStatus
+                                        text="{clients>segment}"
+                                        state="{
+                                            path: 'clients>segment',
+                                            formatter: '.formatter.getSegmentState'
+                                        }" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <!-- Clients list -->
+                <Panel
+                    headerText="Liste des Clients"
+                    class="contentCard">
+                    <Table
+                        id="clientsTable"
+                        items="{clients>/items}">
+                        <columns>
+                            <Column width="3rem">
+                                <Text text="ID" />
+                            </Column>
+                            <Column>
+                                <Text text="Nom" />
+                            </Column>
+                            <Column>
+                                <Text text="Type" />
+                            </Column>
+                            <Column>
+                                <Text text="Ville" />
+                            </Column>
+                            <Column>
+                                <Text text="Téléphone" />
+                            </Column>
+                            <Column>
+                                <Text text="Email" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{clients>id}" />
+                                    <ObjectIdentifier title="{clients>nom}" />
+                                    <ObjectStatus
+                                        text="{clients>type}"
+                                        state="Information" />
+                                    <Text text="{clients>ville}" />
+                                    <Text text="{clients>telephone}" />
+                                    <Text text="{clients>email}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <!-- Pagination -->
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <Button
+                                text="Précédent"
+                                icon="sap-icon://navigation-left-arrow"
+                                enabled="{= ${clients>/pagination/page} > 1 }"
+                                press="onPreviousPage" />
+                            <Text text="Page {clients>/pagination/page} / {clients>/pagination/pages}" />
+                            <Button
+                                text="Suivant"
+                                icon="sap-icon://navigation-right-arrow"
+                                iconFirst="false"
+                                enabled="{= ${clients>/pagination/page} &lt; ${clients>/pagination/pages} }"
+                                press="onNextPage" />
+                        </Toolbar>
+                </Panel>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Dashboard"
+                    icon="sap-icon://home"
+                    press=".onNavToDashboard" />
+                <Button
+                    text="Products"
+                    icon="sap-icon://product"
+                    press=".onNavToProducts" />
+                <Button
+                    text="Clients"
+                    icon="sap-icon://customer"
+                    type="Emphasized"
+                    press=".onNavToClients" />
+                <Button
+                    text="Geography"
+                    icon="sap-icon://map"
+                    press=".onNavToGeography" />
+                <Button
+                    text="AI"
+                    icon="sap-icon://ai"
+                    press=".onNavToAI" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </footer>
+
+    </Page>
+</mvc:View>

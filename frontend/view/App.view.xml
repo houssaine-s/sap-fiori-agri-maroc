@@ -1,0 +1,10 @@
+<mvc:View
+    controllerName="agrimaroc.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    height="100%">
+    
+    <App id="app" height="100%" />
+    
+</mvc:View>

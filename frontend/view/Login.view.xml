@@ -1,0 +1,71 @@
+<mvc:View
+    controllerName="agrimaroc.controller.Login"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="loginPage"
+        title="Agri Maroc - Login"
+        showNavButton="false"
+        class="sapUiContentPadding">
+
+        <content>
+            <VBox
+                justifyContent="Center"
+                alignItems="Center"
+                width="100%"
+                height="100%">
+
+                <Panel
+                    headerText="Connexion"
+                    class="contentCard"
+                    width="400px">
+
+                    <VBox class="sapUiSmallMargin">
+
+                        <Text text="Veuillez vous connecter pour accéder au tableau de bord." />
+
+                        <Label
+                            text="Email ou Nom d'utilisateur"
+                            labelFor="loginInput"
+                            class="sapUiSmallMarginTop" />
+                        <Input
+                            id="loginInput"
+                            placeholder="admin ou admin@example.com"
+                            valueLiveUpdate="true" />
+
+                        <Label
+                            text="Mot de passe"
+                            labelFor="passwordInput"
+                            class="sapUiSmallMarginTop" />
+                        <Input
+                            id="passwordInput"
+                            type="Password"
+                            placeholder="Votre mot de passe" />
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            class="sapUiSmallMarginTop">
+                            <Button
+                                text="Login"
+                                type="Emphasized"
+                                width="100%"
+                                press=".onLogin" />
+                        </HBox>
+
+                        <MessageStrip
+                            id="loginMessageStrip"
+                            text=""
+                            showIcon="true"
+                            visible="false"
+                            type="Error"
+                            class="sapUiSmallMarginTop" />
+
+                    </VBox>
+
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
